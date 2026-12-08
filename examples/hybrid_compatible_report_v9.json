@@ -1,0 +1,54 @@
+{
+  "schema": "pcc-hybrid-report/1",
+  "revision": "V2",
+  "states": 242,
+  "ruleCount": 4,
+  "examined": 242,
+  "witness": {
+    "processing_time": 3,
+    "queue_time": 3,
+    "mode": "normal"
+  },
+  "core": [],
+  "scenarios": [
+    {
+      "rule": "TOTAL",
+      "requirement": "REQ-01",
+      "kind": "isolated_violation",
+      "assignment": {
+        "processing_time": 3,
+        "queue_time": 6,
+        "mode": "normal"
+      }
+    },
+    {
+      "rule": "PROCESS",
+      "requirement": "REQ-02",
+      "kind": "isolated_violation",
+      "assignment": {
+        "processing_time": 0,
+        "queue_time": 3,
+        "mode": "normal"
+      }
+    },
+    {
+      "rule": "QUEUE",
+      "requirement": "REQ-03",
+      "kind": "isolated_violation",
+      "assignment": {
+        "processing_time": 3,
+        "queue_time": 0,
+        "mode": "normal"
+      }
+    },
+    {
+      "rule": "MAINT",
+      "requirement": "REQ-01",
+      "kind": "no_isolated_violation",
+      "assignment": null
+    }
+  ],
+  "note": "Finite declared domains only. No proof of real-world feasibility, requirement completeness or Design Gate approval.",
+  "status": "SAT",
+  "recommendation": "Review witness and generated negative scenarios; validate domains and business interpretation."
+}

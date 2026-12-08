@@ -1,0 +1,25 @@
+{
+  "passed": 20,
+  "checks": [
+    "version",
+    "missing not pass",
+    "conflict blocked",
+    "six checks",
+    "download includes inputs and report",
+    "no hidden approval",
+    "stale export disabled",
+    "compatible packs",
+    "blocked governance not overridden",
+    "ready example",
+    "ready project",
+    "missing pack blocks ready",
+    "limit not pass",
+    "revision mismatch rejected",
+    "visual rule added",
+    "audit invalidated",
+    "duplicate rejected",
+    "Russian",
+    "mobile",
+    "no JS errors"
+  ]
+}

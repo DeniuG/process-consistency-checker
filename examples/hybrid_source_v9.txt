@@ -1,0 +1,3 @@
+REQ-01: processing_time must be at most 5
+REQ-02: processing_time не менее 3
+REQ-03: free-form sentence not recognized

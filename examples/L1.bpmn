@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_L1" targetNamespace="https://example.invalid/synthetic"><bpmn:process id="P1" name="Warehouse operations" isExecutable="false"><bpmn:startEvent id="S1"/><bpmn:task id="OP1" name="Warehouse operations"/><bpmn:endEvent id="E1"/><bpmn:sequenceFlow id="F1a" sourceRef="S1" targetRef="OP1"/><bpmn:sequenceFlow id="F1b" sourceRef="OP1" targetRef="E1"/></bpmn:process></bpmn:definitions>

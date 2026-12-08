@@ -1,0 +1,5 @@
+[
+  {"id":"POLICY_ROLE_REQUIRED","register":"operations","field":"role","operator":"required","severity":"warning"},
+  {"id":"POLICY_TEST_EVIDENCE","register":"tests","field":"evidence","operator":"required","severity":"error","when":{"field":"status","equals":"passed"}},
+  {"id":"POLICY_TEST_PASSED","register":"tests","field":"status","operator":"equals","value":"passed","severity":"warning"}
+]

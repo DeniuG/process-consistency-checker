@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_L0" targetNamespace="https://example.invalid/synthetic"><bpmn:process id="P0" name="Order fulfillment" isExecutable="false"><bpmn:startEvent id="S0"/><bpmn:task id="OP0" name="Order fulfillment"/><bpmn:endEvent id="E0"/><bpmn:sequenceFlow id="F0a" sourceRef="S0" targetRef="OP0"/><bpmn:sequenceFlow id="F0b" sourceRef="OP0" targetRef="E0"/></bpmn:process></bpmn:definitions>

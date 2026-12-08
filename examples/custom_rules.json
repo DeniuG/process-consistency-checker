@@ -1,0 +1,3 @@
+[
+  {"id":"CUSTOM_ACCEPTANCE_DETAIL","field":"acceptance","operator":"min_length","value":15,"severity":"warning","when":{"field":"status","equals":"approved"}}
+]

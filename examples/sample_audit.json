@@ -1,0 +1,441 @@
+{
+  "version": "4.0",
+  "modules": {
+    "process": {
+      "version": "4.0",
+      "mode": "contract",
+      "counts": {
+        "as_is": 3,
+        "to_be": 3,
+        "flows_as_is": 4,
+        "flows_to_be": 4
+      },
+      "issues": [],
+      "suggestions": [
+        {
+          "source": "A1",
+          "name": "Принять заказ",
+          "targets": [
+            "T1"
+          ],
+          "basis": "NAME"
+        },
+        {
+          "source": "A2",
+          "name": "Проверить заказ",
+          "targets": [
+            "T2"
+          ],
+          "basis": "NAME"
+        },
+        {
+          "source": "A3",
+          "name": "Отгрузить заказ",
+          "targets": [
+            "T4"
+          ],
+          "basis": "NAME"
+        }
+      ],
+      "delta": [
+        {
+          "id": "A1",
+          "status": "removed-id",
+          "before": "Принять заказ",
+          "after": "",
+          "beforeRole": "Склад",
+          "afterRole": ""
+        },
+        {
+          "id": "A2",
+          "status": "removed-id",
+          "before": "Проверить заказ",
+          "after": "",
+          "beforeRole": "Контроль",
+          "afterRole": ""
+        },
+        {
+          "id": "A3",
+          "status": "removed-id",
+          "before": "Отгрузить заказ",
+          "after": "",
+          "beforeRole": "Склад",
+          "afterRole": ""
+        },
+        {
+          "id": "T1",
+          "status": "added-id",
+          "before": "",
+          "after": "Принять заказ",
+          "beforeRole": "",
+          "afterRole": "Склад"
+        },
+        {
+          "id": "T2",
+          "status": "added-id",
+          "before": "",
+          "after": "Проверить заказ",
+          "beforeRole": "",
+          "afterRole": "Контроль"
+        },
+        {
+          "id": "T4",
+          "status": "added-id",
+          "before": "",
+          "after": "Отгрузить заказ",
+          "beforeRole": "",
+          "afterRole": "Склад"
+        }
+      ],
+      "coverage": {
+        "mapped_sources": 3,
+        "total_sources": 3
+      }
+    },
+    "raci": null,
+    "hierarchy": null,
+    "requirements": {
+      "version": "3.0",
+      "module": "requirements",
+      "counts": {
+        "requirements": 3,
+        "approved": 3,
+        "process_approved": 2,
+        "process_mapped": 2,
+        "approved_with_tests": 3,
+        "declared_verified": 2
+      },
+      "issues": [
+        {
+          "code": "REQ_VERIFICATION_PENDING",
+          "side": "REQUIREMENTS",
+          "id": "REQ-02",
+          "detail": "Not all linked tests declared passed with evidence",
+          "severity": "warning"
+        }
+      ],
+      "matrix": [
+        {
+          "id": "REQ-01",
+          "title": "Receive order",
+          "status": "approved",
+          "scope": "process",
+          "operations": [
+            "T1"
+          ],
+          "tests": [
+            {
+              "id": "TEST-01",
+              "status": "passed",
+              "evidence": "REPORT-01"
+            }
+          ],
+          "declared_verified": true
+        },
+        {
+          "id": "REQ-02",
+          "title": "Check order",
+          "status": "approved",
+          "scope": "process",
+          "operations": [
+            "T2"
+          ],
+          "tests": [
+            {
+              "id": "TEST-02",
+              "status": "planned",
+              "evidence": ""
+            }
+          ],
+          "declared_verified": false
+        },
+        {
+          "id": "REQ-03",
+          "title": "Audit retention",
+          "status": "approved",
+          "scope": "general",
+          "operations": [],
+          "tests": [
+            {
+              "id": "TEST-03",
+              "status": "passed",
+              "evidence": "REPORT-03"
+            }
+          ],
+          "declared_verified": true
+        }
+      ]
+    },
+    "snapshot_policies": {
+      "version": "4.0",
+      "module": "snapshot_policies",
+      "snapshot": "CLI current",
+      "rules": [
+        "POLICY_ROLE_REQUIRED",
+        "POLICY_TEST_EVIDENCE",
+        "POLICY_TEST_PASSED"
+      ],
+      "issues": [
+        {
+          "code": "POLICY_TEST_PASSED",
+          "side": "tests",
+          "id": "TEST-02",
+          "severity": "warning",
+          "detail": "status / equals"
+        }
+      ]
+    }
+  },
+  "impact": {
+    "version": "4.0",
+    "baseline": "Baseline 1.0",
+    "current": "CLI current",
+    "changes": [
+      {
+        "kind": "requirement",
+        "id": "REQ-02",
+        "key": "[\"requirement\",\"REQ-02\"]",
+        "status": "modified",
+        "fields": [
+          "acceptance"
+        ],
+        "before": {
+          "id": "REQ-02",
+          "title": "Check order",
+          "priority": "must",
+          "status": "approved",
+          "scope": "process",
+          "source": "SPEC-2",
+          "acceptance": "Control result recorded"
+        },
+        "after": {
+          "id": "REQ-02",
+          "title": "Check order",
+          "priority": "must",
+          "status": "approved",
+          "scope": "process",
+          "source": "SPEC-2",
+          "acceptance": "Control result and timestamp recorded"
+        }
+      },
+      {
+        "kind": "test",
+        "id": "TEST-02",
+        "key": "[\"test\",\"TEST-02\"]",
+        "status": "modified",
+        "fields": [
+          "status",
+          "evidence"
+        ],
+        "before": {
+          "id": "TEST-02",
+          "status": "passed",
+          "evidence": "REPORT-02"
+        },
+        "after": {
+          "id": "TEST-02",
+          "status": "planned",
+          "evidence": ""
+        }
+      }
+    ],
+    "link_changes": [
+      {
+        "key": "[\"[\\\"test\\\",\\\"TEST-02\\\"]\",\"[\\\"evidence\\\",\\\"REPORT-02\\\"]\"]",
+        "from": "[\"test\",\"TEST-02\"]",
+        "to": "[\"evidence\",\"REPORT-02\"]",
+        "status": "removed"
+      }
+    ],
+    "trace_row_changes": [],
+    "review": [
+      {
+        "key": "[\"requirement\",\"REQ-02\"]",
+        "kind": "requirement",
+        "id": "REQ-02",
+        "label": "Check order",
+        "distance": 0,
+        "path": [
+          "[\"requirement\",\"REQ-02\"]"
+        ],
+        "state": "present"
+      },
+      {
+        "key": "[\"test\",\"TEST-02\"]",
+        "kind": "test",
+        "id": "TEST-02",
+        "label": "planned",
+        "distance": 0,
+        "path": [
+          "[\"test\",\"TEST-02\"]"
+        ],
+        "state": "present"
+      },
+      {
+        "key": "[\"evidence\",\"REPORT-02\"]",
+        "kind": "evidence",
+        "id": "REPORT-02",
+        "label": "REPORT-02",
+        "distance": 0,
+        "path": [
+          "[\"evidence\",\"REPORT-02\"]"
+        ],
+        "state": "removed"
+      },
+      {
+        "key": "[\"operation\",\"T2\"]",
+        "kind": "operation",
+        "id": "T2",
+        "label": "Проверить заказ",
+        "distance": 1,
+        "path": [
+          "[\"requirement\",\"REQ-02\"]",
+          "[\"operation\",\"T2\"]"
+        ],
+        "state": "present"
+      }
+    ],
+    "nodes": [
+      {
+        "key": "[\"requirement\",\"REQ-01\"]",
+        "kind": "requirement",
+        "id": "REQ-01",
+        "label": "Receive order",
+        "state": "present"
+      },
+      {
+        "key": "[\"requirement\",\"REQ-02\"]",
+        "kind": "requirement",
+        "id": "REQ-02",
+        "label": "Check order",
+        "state": "present"
+      },
+      {
+        "key": "[\"requirement\",\"REQ-03\"]",
+        "kind": "requirement",
+        "id": "REQ-03",
+        "label": "Audit retention",
+        "state": "present"
+      },
+      {
+        "key": "[\"operation\",\"T1\"]",
+        "kind": "operation",
+        "id": "T1",
+        "label": "Принять заказ",
+        "state": "present"
+      },
+      {
+        "key": "[\"operation\",\"T2\"]",
+        "kind": "operation",
+        "id": "T2",
+        "label": "Проверить заказ",
+        "state": "present"
+      },
+      {
+        "key": "[\"operation\",\"T4\"]",
+        "kind": "operation",
+        "id": "T4",
+        "label": "Отгрузить заказ",
+        "state": "present"
+      },
+      {
+        "key": "[\"test\",\"TEST-01\"]",
+        "kind": "test",
+        "id": "TEST-01",
+        "label": "passed",
+        "state": "present"
+      },
+      {
+        "key": "[\"evidence\",\"REPORT-01\"]",
+        "kind": "evidence",
+        "id": "REPORT-01",
+        "label": "REPORT-01",
+        "state": "present"
+      },
+      {
+        "key": "[\"test\",\"TEST-02\"]",
+        "kind": "test",
+        "id": "TEST-02",
+        "label": "planned",
+        "state": "present"
+      },
+      {
+        "key": "[\"evidence\",\"REPORT-02\"]",
+        "kind": "evidence",
+        "id": "REPORT-02",
+        "label": "REPORT-02",
+        "state": "removed"
+      },
+      {
+        "key": "[\"test\",\"TEST-03\"]",
+        "kind": "test",
+        "id": "TEST-03",
+        "label": "passed",
+        "state": "present"
+      },
+      {
+        "key": "[\"evidence\",\"REPORT-03\"]",
+        "kind": "evidence",
+        "id": "REPORT-03",
+        "label": "REPORT-03",
+        "state": "present"
+      }
+    ],
+    "edges": [
+      {
+        "key": "[\"[\\\"test\\\",\\\"TEST-01\\\"]\",\"[\\\"evidence\\\",\\\"REPORT-01\\\"]\"]",
+        "from": "[\"test\",\"TEST-01\"]",
+        "to": "[\"evidence\",\"REPORT-01\"]",
+        "state": "present"
+      },
+      {
+        "key": "[\"[\\\"test\\\",\\\"TEST-02\\\"]\",\"[\\\"evidence\\\",\\\"REPORT-02\\\"]\"]",
+        "from": "[\"test\",\"TEST-02\"]",
+        "to": "[\"evidence\",\"REPORT-02\"]",
+        "state": "removed"
+      },
+      {
+        "key": "[\"[\\\"test\\\",\\\"TEST-03\\\"]\",\"[\\\"evidence\\\",\\\"REPORT-03\\\"]\"]",
+        "from": "[\"test\",\"TEST-03\"]",
+        "to": "[\"evidence\",\"REPORT-03\"]",
+        "state": "present"
+      },
+      {
+        "key": "[\"[\\\"requirement\\\",\\\"REQ-01\\\"]\",\"[\\\"operation\\\",\\\"T1\\\"]\"]",
+        "from": "[\"requirement\",\"REQ-01\"]",
+        "to": "[\"operation\",\"T1\"]",
+        "state": "present"
+      },
+      {
+        "key": "[\"[\\\"requirement\\\",\\\"REQ-01\\\"]\",\"[\\\"test\\\",\\\"TEST-01\\\"]\"]",
+        "from": "[\"requirement\",\"REQ-01\"]",
+        "to": "[\"test\",\"TEST-01\"]",
+        "state": "present"
+      },
+      {
+        "key": "[\"[\\\"requirement\\\",\\\"REQ-02\\\"]\",\"[\\\"operation\\\",\\\"T2\\\"]\"]",
+        "from": "[\"requirement\",\"REQ-02\"]",
+        "to": "[\"operation\",\"T2\"]",
+        "state": "present"
+      },
+      {
+        "key": "[\"[\\\"requirement\\\",\\\"REQ-02\\\"]\",\"[\\\"test\\\",\\\"TEST-02\\\"]\"]",
+        "from": "[\"requirement\",\"REQ-02\"]",
+        "to": "[\"test\",\"TEST-02\"]",
+        "state": "present"
+      },
+      {
+        "key": "[\"[\\\"requirement\\\",\\\"REQ-03\\\"]\",\"[\\\"test\\\",\\\"TEST-03\\\"]\"]",
+        "from": "[\"requirement\",\"REQ-03\"]",
+        "to": "[\"test\",\"TEST-03\"]",
+        "state": "present"
+      }
+    ],
+    "note": "Review candidates, not proven impacts. Explicit links only, union of baseline/current, at most two hops. Operation name/type/role/scope only; no flow/behavior diff. Evidence references, not verified contents."
+  },
+  "note": "Modules not run are null. Evidence references are declarations.",
+  "summary": {
+    "errors": 0,
+    "warnings": 2
+  }
+}

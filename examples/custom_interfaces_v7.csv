@@ -1,0 +1,3 @@
+Identifier,Description,Owner,Protocol
+INT-02,Control API gateway,QA,HTTPS
+INT-03,Payment interface,Finance,HTTPS

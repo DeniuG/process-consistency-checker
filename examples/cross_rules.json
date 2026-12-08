@@ -1,0 +1,4 @@
+[
+  {"id":"CROSS_APPROVED_TEST","from":"requirement","to":"test","direction":"out","relation":"trace","min":1,"severity":"error","when":{"field":"status","equals":"approved"},"target_where":{"field":"status","equals":"passed"}},
+  {"id":"CROSS_RISK_CONTROL","from":"risk","to":"control","direction":"either","relation":"mitigates","min":1,"severity":"warning"}
+]

@@ -1,0 +1,4 @@
+id,title,priority,status,scope,source,acceptance
+REQ-01,Receive order,must,approved,process,,
+REQ-02,Check order,must,approved,process,SPEC-2,Control result recorded
+REQ-03,Audit retention,should,approved,general,SPEC-3,Report retained

@@ -1,0 +1,26 @@
+{
+  "schema": "pcc-hybrid-report/1",
+  "revision": "V2",
+  "states": 242,
+  "ruleCount": 4,
+  "examined": 242,
+  "witness": null,
+  "core": [
+    {
+      "id": "TOTAL",
+      "requirement": "REQ-01"
+    },
+    {
+      "id": "PROCESS",
+      "requirement": "REQ-02"
+    },
+    {
+      "id": "QUEUE",
+      "requirement": "REQ-03"
+    }
+  ],
+  "scenarios": [],
+  "note": "Finite declared domains only. No proof of real-world feasibility, requirement completeness or Design Gate approval.",
+  "status": "UNSAT",
+  "recommendation": "Review the listed inclusion-minimal conflicting rules together; do not automatically change requirements."
+}

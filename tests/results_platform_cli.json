@@ -1,0 +1,253 @@
+{
+  "passed": 48,
+  "checks": [
+    "UNSAT blocked",
+    "Z3 core",
+    "agreement",
+    "digest valid",
+    "replay",
+    "no overwrite",
+    "tampering detected",
+    "SAT witness",
+    "missing not ready",
+    "invalid data rejected",
+    "crosscheck 1",
+    "witness 1",
+    "crosscheck 2",
+    "crosscheck 3",
+    "crosscheck 4",
+    "witness 4",
+    "crosscheck 5",
+    "crosscheck 6",
+    "witness 6",
+    "crosscheck 7",
+    "witness 7",
+    "crosscheck 8",
+    "crosscheck 9",
+    "witness 9",
+    "crosscheck 10",
+    "crosscheck 11",
+    "crosscheck 12",
+    "crosscheck 13",
+    "witness 13",
+    "crosscheck 14",
+    "crosscheck 15",
+    "crosscheck 16",
+    "witness 16",
+    "crosscheck 17",
+    "witness 17",
+    "crosscheck 18",
+    "witness 18",
+    "crosscheck 19",
+    "crosscheck 20",
+    "witness 20",
+    "crosscheck 21",
+    "witness 21",
+    "crosscheck 22",
+    "witness 22",
+    "crosscheck 23",
+    "crosscheck 24",
+    "witness 24",
+    "large domain symbolic SAT"
+  ],
+  "benchmark": [
+    {
+      "case": 1,
+      "states": 242,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 84.557,
+      "smt_ms_including_native_setup": 34.007
+    },
+    {
+      "case": 2,
+      "states": 308,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 7.051,
+      "smt_ms_including_native_setup": 14.957
+    },
+    {
+      "case": 3,
+      "states": 242,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 7.692,
+      "smt_ms_including_native_setup": 12.754
+    },
+    {
+      "case": 4,
+      "states": 308,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 6.002,
+      "smt_ms_including_native_setup": 11.888
+    },
+    {
+      "case": 5,
+      "states": 242,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 6.168,
+      "smt_ms_including_native_setup": 12.609
+    },
+    {
+      "case": 6,
+      "states": 308,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 7.417,
+      "smt_ms_including_native_setup": 20.914
+    },
+    {
+      "case": 7,
+      "states": 242,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 6.164,
+      "smt_ms_including_native_setup": 12.649
+    },
+    {
+      "case": 8,
+      "states": 308,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 5.133,
+      "smt_ms_including_native_setup": 15.104
+    },
+    {
+      "case": 9,
+      "states": 242,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 6.344,
+      "smt_ms_including_native_setup": 15.243
+    },
+    {
+      "case": 10,
+      "states": 308,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 6.521,
+      "smt_ms_including_native_setup": 14.101
+    },
+    {
+      "case": 11,
+      "states": 242,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 7.309,
+      "smt_ms_including_native_setup": 11.847
+    },
+    {
+      "case": 12,
+      "states": 308,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 5.762,
+      "smt_ms_including_native_setup": 13.86
+    },
+    {
+      "case": 13,
+      "states": 242,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 9.015,
+      "smt_ms_including_native_setup": 12.856
+    },
+    {
+      "case": 14,
+      "states": 308,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 5.58,
+      "smt_ms_including_native_setup": 12.431
+    },
+    {
+      "case": 15,
+      "states": 242,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 5.763,
+      "smt_ms_including_native_setup": 16.756
+    },
+    {
+      "case": 16,
+      "states": 308,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 9.891,
+      "smt_ms_including_native_setup": 13.958
+    },
+    {
+      "case": 17,
+      "states": 242,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 6.541,
+      "smt_ms_including_native_setup": 13.063
+    },
+    {
+      "case": 18,
+      "states": 308,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 5.219,
+      "smt_ms_including_native_setup": 12.485
+    },
+    {
+      "case": 19,
+      "states": 242,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 7.835,
+      "smt_ms_including_native_setup": 14.255
+    },
+    {
+      "case": 20,
+      "states": 308,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 5.948,
+      "smt_ms_including_native_setup": 14.321
+    },
+    {
+      "case": 21,
+      "states": 242,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 5.881,
+      "smt_ms_including_native_setup": 13.675
+    },
+    {
+      "case": 22,
+      "states": 308,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 6.593,
+      "smt_ms_including_native_setup": 14.237
+    },
+    {
+      "case": 23,
+      "states": 242,
+      "finite": "UNSAT",
+      "smt": "UNSAT",
+      "finite_ms_including_browser_ipc": 5.548,
+      "smt_ms_including_native_setup": 13.296
+    },
+    {
+      "case": 24,
+      "states": 308,
+      "finite": "SAT",
+      "smt": "SAT",
+      "finite_ms_including_browser_ipc": 6.358,
+      "smt_ms_including_native_setup": 12.531
+    },
+    {
+      "case": "large",
+      "states": 2000000,
+      "finite": "UNKNOWN_LIMIT",
+      "smt": "SAT"
+    }
+  ]
+}

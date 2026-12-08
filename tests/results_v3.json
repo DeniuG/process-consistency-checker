@@ -1,0 +1,33 @@
+{
+  "checks": [
+    "clean requirements",
+    "general requirement needs no operation",
+    "defect fixture 10 findings",
+    "bad verification coverage",
+    "custom condition and operator",
+    "reject unknown operator",
+    "TO-BE change invalidates requirements",
+    "native XLSX 4 sheets",
+    "import sheet reqFile",
+    "import sheet linksFile",
+    "import sheet testFile",
+    "import sheet raciFile",
+    "XLSX yields clean audit",
+    "XLSX RACI clean",
+    "combined download modules",
+    "reject formula workbook",
+    "reject invalid XLSX",
+    "DI original geometry",
+    "DI missing falls back",
+    "RU audit section",
+    "mobile no overflow",
+    "no JS errors",
+    "CLI clean all four modules",
+    "CLI detects findings / exit 1",
+    "CLI fail-on never",
+    "CLI incomplete inputs / exit 2"
+  ],
+  "count": 26,
+  "browser": "Chromium offline; injected HTML",
+  "cli": "offline Chromium via Playwright"
+}

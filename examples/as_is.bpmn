@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_A" targetNamespace="https://example.invalid/synthetic">
+<bpmn:process id="Process_A" isExecutable="false"><bpmn:laneSet id="LaneSet_A">
+<bpmn:lane id="A_L0" name="Склад"><bpmn:flowNodeRef>A1</bpmn:flowNodeRef><bpmn:flowNodeRef>A3</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="A_L1" name="Контроль"><bpmn:flowNodeRef>A2</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="A_Start"/><bpmn:task id="A1" name="Принять заказ"/><bpmn:task id="A2" name="Проверить заказ"/><bpmn:task id="A3" name="Отгрузить заказ"/><bpmn:endEvent id="A_End"/>
+<bpmn:sequenceFlow id="A_F0" sourceRef="A_Start" targetRef="A1"/>
+<bpmn:sequenceFlow id="A_F1" sourceRef="A1" targetRef="A2"/>
+<bpmn:sequenceFlow id="A_F2" sourceRef="A2" targetRef="A3"/>
+<bpmn:sequenceFlow id="A_F3" sourceRef="A3" targetRef="A_End"/>
+</bpmn:process></bpmn:definitions>

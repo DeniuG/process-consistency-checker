@@ -1,0 +1,4 @@
+id,role,control,origin
+T1,Склад,false,mapped
+T2,Контроль,true,mapped
+T4,Склад,false,mapped

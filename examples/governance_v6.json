@@ -1,0 +1,252 @@
+{
+  "schema": "pcc-governance/1",
+  "name": "Northstar · Design Gate",
+  "source": {
+    "id": "V2",
+    "label": "Updated control",
+    "snapshot": {
+      "schema": "pcc-project-snapshot/1",
+      "label": "Current 1.1",
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "title": "Receive order",
+          "priority": "must",
+          "status": "approved",
+          "scope": "process",
+          "source": "SPEC-1",
+          "acceptance": "Order is recorded"
+        },
+        {
+          "id": "REQ-02",
+          "title": "Check order",
+          "priority": "must",
+          "status": "approved",
+          "scope": "process",
+          "source": "SPEC-2",
+          "acceptance": "Control result and timestamp recorded"
+        },
+        {
+          "id": "REQ-03",
+          "title": "Audit retention",
+          "priority": "should",
+          "status": "approved",
+          "scope": "general",
+          "source": "SPEC-3",
+          "acceptance": "Report retained"
+        }
+      ],
+      "operations": [
+        {
+          "id": "T1",
+          "name": "Принять заказ",
+          "type": "task",
+          "role": "Склад",
+          "scope": "Process_T"
+        },
+        {
+          "id": "T2",
+          "name": "Проверить заказ",
+          "type": "task",
+          "role": "Контроль",
+          "scope": "Process_T"
+        },
+        {
+          "id": "T4",
+          "name": "Отгрузить заказ",
+          "type": "task",
+          "role": "Склад",
+          "scope": "Process_T"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TEST-01",
+          "status": "passed",
+          "evidence": "REPORT-01"
+        },
+        {
+          "id": "TEST-02",
+          "status": "planned",
+          "evidence": ""
+        },
+        {
+          "id": "TEST-03",
+          "status": "passed",
+          "evidence": "REPORT-03"
+        }
+      ],
+      "links": [
+        {
+          "requirement_id": "REQ-01",
+          "operation_id": "T1",
+          "test_id": "TEST-01"
+        },
+        {
+          "requirement_id": "REQ-02",
+          "operation_id": "T2",
+          "test_id": "TEST-02"
+        },
+        {
+          "requirement_id": "REQ-03",
+          "operation_id": "",
+          "test_id": "TEST-03"
+        }
+      ]
+    },
+    "artifacts": [
+      {
+        "kind": "risk",
+        "id": "RISK-01",
+        "label": "Missing control timestamp"
+      },
+      {
+        "kind": "document",
+        "id": "SPEC-01",
+        "label": "Control specification"
+      }
+    ],
+    "relations": [
+      {
+        "from": "[\"risk\",\"RISK-01\"]",
+        "to": "[\"requirement\",\"REQ-02\"]",
+        "type": "depends_on"
+      },
+      {
+        "from": "[\"requirement\",\"REQ-02\"]",
+        "to": "[\"document\",\"SPEC-01\"]",
+        "type": "references"
+      }
+    ]
+  },
+  "types": [
+    {
+      "kind": "custom_interface",
+      "label": "Interface",
+      "fields": [
+        "f_owner",
+        "f_protocol"
+      ]
+    },
+    {
+      "kind": "custom_service",
+      "label": "Service",
+      "fields": [
+        "f_owner"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "custom_interface",
+      "id": "INT-01",
+      "label": "Control API",
+      "values": {
+        "f_owner": "Control",
+        "f_protocol": "HTTPS"
+      }
+    },
+    {
+      "kind": "control",
+      "id": "CTRL-NEW",
+      "label": "Control review",
+      "values": {}
+    },
+    {
+      "kind": "custom_service",
+      "id": "SPEC-01",
+      "label": "Service record",
+      "values": {
+        "f_owner": "Operations"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "[\"control\",\"CTRL-NEW\"]",
+      "to": "[\"risk\",\"RISK-01\"]",
+      "type": "mitigates"
+    }
+  ],
+  "rules": [
+    {
+      "id": "GOV_RISK_CONTROL",
+      "from": "risk",
+      "to": "control",
+      "direction": "either",
+      "relation": "mitigates",
+      "depth": 1,
+      "min": 1,
+      "max": null,
+      "severity": "error"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-1",
+      "title": "GOV_RISK_CONTROL · 0 distinct control; expected 1–∞",
+      "severity": "error",
+      "node": "[\"risk\",\"RISK-01\"]",
+      "origin": "[\"GOV_RISK_CONTROL\",\"[\\\"risk\\\",\\\"RISK-01\\\"]\"]",
+      "status": "open",
+      "history": [
+        {
+          "status": "open",
+          "actor": "Analyst",
+          "note": "Registered from current policy audit",
+          "evidence": "",
+          "at": "2026-12-08T09:01:13.595Z"
+        },
+        {
+          "status": "in_progress",
+          "actor": "Analyst",
+          "note": "Audit finding",
+          "evidence": "",
+          "at": "2026-12-08T09:01:13.752Z"
+        },
+        {
+          "status": "resolved",
+          "actor": "Analyst",
+          "note": "Audit finding",
+          "evidence": "",
+          "at": "2026-12-08T09:01:13.848Z"
+        },
+        {
+          "status": "verified",
+          "actor": "Analyst",
+          "note": "Audit finding",
+          "evidence": "REVIEW-01",
+          "at": "2026-12-08T09:01:13.999Z"
+        },
+        {
+          "status": "open",
+          "actor": "Analyst",
+          "note": "Finding still present in current audit",
+          "evidence": "",
+          "at": "2026-12-08T09:01:14.065Z"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "DG-01",
+      "label": "Independent project review",
+      "done": true,
+      "evidence": "REVIEW-02"
+    }
+  ],
+  "gate": {
+    "label": "Design Gate",
+    "operation": 100,
+    "test": 100,
+    "verified": 100,
+    "blockWarnings": false
+  },
+  "positions": {
+    "[\"control\",\"CTRL-NEW\"]": [
+      85,
+      65
+    ]
+  }
+}

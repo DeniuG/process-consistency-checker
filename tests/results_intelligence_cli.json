@@ -1,0 +1,12 @@
+{
+  "passed": 7,
+  "checks": [
+    "match report",
+    "conflicts report",
+    "migration preview",
+    "invalid match rejected",
+    "file export",
+    "refuse overwrite",
+    "same revision rejected"
+  ]
+}

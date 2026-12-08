@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_L2" targetNamespace="https://example.invalid/synthetic"><bpmn:process id="P2" name="Order verification" isExecutable="false"><bpmn:startEvent id="S2"/><bpmn:task id="OP2" name="Order verification"/><bpmn:endEvent id="E2"/><bpmn:sequenceFlow id="F2a" sourceRef="S2" targetRef="OP2"/><bpmn:sequenceFlow id="F2b" sourceRef="OP2" targetRef="E2"/></bpmn:process></bpmn:definitions>

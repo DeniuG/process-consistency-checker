@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "catalog": [
+    {
+      "id": "T1",
+      "role": "Склад",
+      "control": false,
+      "origin": "mapped"
+    },
+    {
+      "id": "T2",
+      "role": "Контроль",
+      "control": false,
+      "origin": "mapped"
+    }
+  ],
+  "trace": [
+    {
+      "source": "A1",
+      "action": "replace",
+      "targets": [
+        "T1"
+      ],
+      "control": false
+    },
+    {
+      "source": "A2",
+      "action": "replace",
+      "targets": [
+        "T2"
+      ],
+      "control": true
+    }
+  ]
+}

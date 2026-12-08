@@ -1,0 +1,117 @@
+{
+  "schema": "pcc-knowledge/1",
+  "revision": "V2",
+  "contexts": [
+    {
+      "id": "normal",
+      "values": {
+        "mode": "normal"
+      }
+    },
+    {
+      "id": "maintenance",
+      "values": {
+        "mode": "maintenance"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "LIMIT-01",
+      "requirement": "REQ-01",
+      "subject": "order",
+      "metric": "processing_time",
+      "unit": "s",
+      "kind": "number",
+      "when": {},
+      "unless": {
+        "mode": "maintenance"
+      },
+      "min": 0,
+      "max": 2,
+      "minInclusive": true,
+      "maxInclusive": true
+    },
+    {
+      "id": "LIMIT-02",
+      "requirement": "REQ-02",
+      "subject": "order",
+      "metric": "processing_time",
+      "unit": "s",
+      "kind": "number",
+      "when": {
+        "mode": "normal"
+      },
+      "unless": {},
+      "min": 1,
+      "max": 5,
+      "minInclusive": true,
+      "maxInclusive": true
+    },
+    {
+      "id": "LIMIT-03",
+      "requirement": "REQ-03",
+      "subject": "order",
+      "metric": "processing_time",
+      "unit": "s",
+      "kind": "number",
+      "when": {
+        "mode": "maintenance"
+      },
+      "unless": {},
+      "min": 0,
+      "max": 10,
+      "minInclusive": true,
+      "maxInclusive": true
+    },
+    {
+      "id": "STATE-01",
+      "requirement": "REQ-01",
+      "subject": "order",
+      "metric": "decision",
+      "unit": "state",
+      "kind": "enum",
+      "when": {
+        "mode": "normal"
+      },
+      "unless": {},
+      "allowed": [
+        "approved",
+        "pending"
+      ]
+    },
+    {
+      "id": "STATE-02",
+      "requirement": "REQ-02",
+      "subject": "order",
+      "metric": "decision",
+      "unit": "state",
+      "kind": "enum",
+      "when": {
+        "mode": "normal"
+      },
+      "unless": {},
+      "allowed": [
+        "pending",
+        "rejected"
+      ]
+    },
+    {
+      "id": "STATE-03",
+      "requirement": "REQ-03",
+      "subject": "order",
+      "metric": "decision",
+      "unit": "state",
+      "kind": "enum",
+      "when": {
+        "mode": "normal"
+      },
+      "unless": {},
+      "allowed": [
+        "approved",
+        "rejected",
+        "pending"
+      ]
+    }
+  ]
+}

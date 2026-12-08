@@ -1,0 +1,6 @@
+from_kind,from_id,relation,to_kind,to_id
+custom_interface,INT-01,references,document,SPEC-01
+custom_interface,INT-01,references,document,SPEC-01
+risk,RISK-01,depends_on,requirement,REQ-02
+custom_interface,INT-01,references,document,ABSENT
+custom_interface,INT-01,references,custom_interface,INT-01

@@ -1,0 +1,31 @@
+{
+  "passed": 5,
+  "checks": [
+    {
+      "file": "governance_ready_v6.json",
+      "arguments": [],
+      "exit": 0
+    },
+    {
+      "file": "governance_v6.json",
+      "arguments": [],
+      "exit": 1
+    },
+    {
+      "file": "governance_v6.json",
+      "arguments": [
+        "--report-only"
+      ],
+      "exit": 0
+    },
+    {
+      "file": "missing.json",
+      "arguments": [],
+      "exit": 2
+    },
+    {
+      "test": "no overwrite",
+      "exit": 2
+    }
+  ]
+}

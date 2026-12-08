@@ -1,0 +1,4 @@
+requirement_id,operation_id,test_id
+REQ-01,T1,TEST-01
+REQ-02,UNKNOWN,TEST-02
+REQ-03,,MISSING

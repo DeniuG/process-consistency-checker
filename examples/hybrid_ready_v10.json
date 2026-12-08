@@ -1,0 +1,85 @@
+{
+  "schema": "pcc-hybrid/1",
+  "revision": "V1",
+  "variables": [
+    {
+      "id": "processing_time",
+      "kind": "integer",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "queue_time",
+      "kind": "integer",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "mode",
+      "kind": "enum",
+      "values": [
+        "normal",
+        "maintenance"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "TOTAL",
+      "requirement": "REQ-01",
+      "expr": {
+        "op": "linear",
+        "terms": {
+          "processing_time": 1,
+          "queue_time": 1
+        },
+        "cmp": "<=",
+        "rhs": 8
+      }
+    },
+    {
+      "id": "PROCESS",
+      "requirement": "REQ-02",
+      "expr": {
+        "op": "linear",
+        "terms": {
+          "processing_time": 1
+        },
+        "cmp": ">=",
+        "rhs": 3
+      }
+    },
+    {
+      "id": "QUEUE",
+      "requirement": "REQ-03",
+      "expr": {
+        "op": "linear",
+        "terms": {
+          "queue_time": 1
+        },
+        "cmp": ">=",
+        "rhs": 3
+      }
+    },
+    {
+      "id": "MAINT",
+      "requirement": "REQ-01",
+      "expr": {
+        "op": "implies",
+        "if": {
+          "op": "is",
+          "var": "mode",
+          "value": "maintenance"
+        },
+        "then": {
+          "op": "linear",
+          "terms": {
+            "processing_time": 1
+          },
+          "cmp": "<=",
+          "rhs": 8
+        }
+      }
+    }
+  ]
+}

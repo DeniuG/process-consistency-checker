@@ -1,0 +1,5 @@
+model,level,parent_model,parent_operation
+L0.bpmn,0,,
+L1.bpmn,1,L0.bpmn,OP0
+L2.bpmn,2,L1.bpmn,OP1
+L3.bpmn,3,L2.bpmn,OP2

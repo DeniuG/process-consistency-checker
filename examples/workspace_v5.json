@@ -1,0 +1,369 @@
+{
+  "schema": "pcc-workspace/1",
+  "versions": [
+    {
+      "id": "V1",
+      "label": "Baseline",
+      "snapshot": {
+        "schema": "pcc-project-snapshot/1",
+        "label": "Baseline 1.0",
+        "requirements": [
+          {
+            "id": "REQ-01",
+            "title": "Receive order",
+            "priority": "must",
+            "status": "approved",
+            "scope": "process",
+            "source": "SPEC-1",
+            "acceptance": "Order is recorded"
+          },
+          {
+            "id": "REQ-02",
+            "title": "Check order",
+            "priority": "must",
+            "status": "approved",
+            "scope": "process",
+            "source": "SPEC-2",
+            "acceptance": "Control result recorded"
+          },
+          {
+            "id": "REQ-03",
+            "title": "Audit retention",
+            "priority": "should",
+            "status": "approved",
+            "scope": "general",
+            "source": "SPEC-3",
+            "acceptance": "Report retained"
+          }
+        ],
+        "operations": [
+          {
+            "id": "T1",
+            "name": "Принять заказ",
+            "type": "task",
+            "role": "Склад",
+            "scope": "Process_T"
+          },
+          {
+            "id": "T2",
+            "name": "Проверить заказ",
+            "type": "task",
+            "role": "Контроль",
+            "scope": "Process_T"
+          },
+          {
+            "id": "T4",
+            "name": "Отгрузить заказ",
+            "type": "task",
+            "role": "Склад",
+            "scope": "Process_T"
+          }
+        ],
+        "tests": [
+          {
+            "id": "TEST-01",
+            "status": "passed",
+            "evidence": "REPORT-01"
+          },
+          {
+            "id": "TEST-02",
+            "status": "passed",
+            "evidence": "REPORT-02"
+          },
+          {
+            "id": "TEST-03",
+            "status": "passed",
+            "evidence": "REPORT-03"
+          }
+        ],
+        "links": [
+          {
+            "requirement_id": "REQ-01",
+            "operation_id": "T1",
+            "test_id": "TEST-01"
+          },
+          {
+            "requirement_id": "REQ-02",
+            "operation_id": "T2",
+            "test_id": "TEST-02"
+          },
+          {
+            "requirement_id": "REQ-03",
+            "operation_id": "",
+            "test_id": "TEST-03"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "kind": "risk",
+          "id": "RISK-01",
+          "label": "Incomplete control record"
+        },
+        {
+          "kind": "document",
+          "id": "SPEC-01",
+          "label": "Control specification"
+        }
+      ],
+      "relations": [
+        {
+          "from": "[\"risk\",\"RISK-01\"]",
+          "to": "[\"requirement\",\"REQ-02\"]",
+          "type": "depends_on"
+        },
+        {
+          "from": "[\"requirement\",\"REQ-02\"]",
+          "to": "[\"document\",\"SPEC-01\"]",
+          "type": "references"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "label": "Updated control",
+      "snapshot": {
+        "schema": "pcc-project-snapshot/1",
+        "label": "Current 1.1",
+        "requirements": [
+          {
+            "id": "REQ-01",
+            "title": "Receive order",
+            "priority": "must",
+            "status": "approved",
+            "scope": "process",
+            "source": "SPEC-1",
+            "acceptance": "Order is recorded"
+          },
+          {
+            "id": "REQ-02",
+            "title": "Check order",
+            "priority": "must",
+            "status": "approved",
+            "scope": "process",
+            "source": "SPEC-2",
+            "acceptance": "Control result and timestamp recorded"
+          },
+          {
+            "id": "REQ-03",
+            "title": "Audit retention",
+            "priority": "should",
+            "status": "approved",
+            "scope": "general",
+            "source": "SPEC-3",
+            "acceptance": "Report retained"
+          }
+        ],
+        "operations": [
+          {
+            "id": "T1",
+            "name": "Принять заказ",
+            "type": "task",
+            "role": "Склад",
+            "scope": "Process_T"
+          },
+          {
+            "id": "T2",
+            "name": "Проверить заказ",
+            "type": "task",
+            "role": "Контроль",
+            "scope": "Process_T"
+          },
+          {
+            "id": "T4",
+            "name": "Отгрузить заказ",
+            "type": "task",
+            "role": "Склад",
+            "scope": "Process_T"
+          }
+        ],
+        "tests": [
+          {
+            "id": "TEST-01",
+            "status": "passed",
+            "evidence": "REPORT-01"
+          },
+          {
+            "id": "TEST-02",
+            "status": "planned",
+            "evidence": ""
+          },
+          {
+            "id": "TEST-03",
+            "status": "passed",
+            "evidence": "REPORT-03"
+          }
+        ],
+        "links": [
+          {
+            "requirement_id": "REQ-01",
+            "operation_id": "T1",
+            "test_id": "TEST-01"
+          },
+          {
+            "requirement_id": "REQ-02",
+            "operation_id": "T2",
+            "test_id": "TEST-02"
+          },
+          {
+            "requirement_id": "REQ-03",
+            "operation_id": "",
+            "test_id": "TEST-03"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "kind": "risk",
+          "id": "RISK-01",
+          "label": "Missing control timestamp"
+        },
+        {
+          "kind": "document",
+          "id": "SPEC-01",
+          "label": "Control specification"
+        }
+      ],
+      "relations": [
+        {
+          "from": "[\"risk\",\"RISK-01\"]",
+          "to": "[\"requirement\",\"REQ-02\"]",
+          "type": "depends_on"
+        },
+        {
+          "from": "[\"requirement\",\"REQ-02\"]",
+          "to": "[\"document\",\"SPEC-01\"]",
+          "type": "references"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "label": "Control added",
+      "snapshot": {
+        "schema": "pcc-project-snapshot/1",
+        "label": "Current 1.1",
+        "requirements": [
+          {
+            "id": "REQ-01",
+            "title": "Receive order",
+            "priority": "must",
+            "status": "approved",
+            "scope": "process",
+            "source": "SPEC-1",
+            "acceptance": "Order is recorded"
+          },
+          {
+            "id": "REQ-02",
+            "title": "Check order",
+            "priority": "must",
+            "status": "approved",
+            "scope": "process",
+            "source": "SPEC-2",
+            "acceptance": "Control result and timestamp recorded"
+          },
+          {
+            "id": "REQ-03",
+            "title": "Audit retention",
+            "priority": "should",
+            "status": "approved",
+            "scope": "general",
+            "source": "SPEC-3",
+            "acceptance": "Report retained"
+          }
+        ],
+        "operations": [
+          {
+            "id": "T1",
+            "name": "Принять заказ",
+            "type": "task",
+            "role": "Склад",
+            "scope": "Process_T"
+          },
+          {
+            "id": "T2",
+            "name": "Проверить заказ",
+            "type": "task",
+            "role": "Контроль",
+            "scope": "Process_T"
+          },
+          {
+            "id": "T4",
+            "name": "Отгрузить заказ",
+            "type": "task",
+            "role": "Склад",
+            "scope": "Process_T"
+          }
+        ],
+        "tests": [
+          {
+            "id": "TEST-01",
+            "status": "passed",
+            "evidence": "REPORT-01"
+          },
+          {
+            "id": "TEST-02",
+            "status": "planned",
+            "evidence": ""
+          },
+          {
+            "id": "TEST-03",
+            "status": "passed",
+            "evidence": "REPORT-03"
+          }
+        ],
+        "links": [
+          {
+            "requirement_id": "REQ-01",
+            "operation_id": "T1",
+            "test_id": "TEST-01"
+          },
+          {
+            "requirement_id": "REQ-02",
+            "operation_id": "T2",
+            "test_id": "TEST-02"
+          },
+          {
+            "requirement_id": "REQ-03",
+            "operation_id": "",
+            "test_id": "TEST-03"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "kind": "risk",
+          "id": "RISK-01",
+          "label": "Missing control timestamp"
+        },
+        {
+          "kind": "document",
+          "id": "SPEC-01",
+          "label": "Control specification"
+        },
+        {
+          "kind": "control",
+          "id": "CTRL-01",
+          "label": "Timestamp control"
+        }
+      ],
+      "relations": [
+        {
+          "from": "[\"risk\",\"RISK-01\"]",
+          "to": "[\"requirement\",\"REQ-02\"]",
+          "type": "depends_on"
+        },
+        {
+          "from": "[\"requirement\",\"REQ-02\"]",
+          "to": "[\"document\",\"SPEC-01\"]",
+          "type": "references"
+        },
+        {
+          "from": "[\"control\",\"CTRL-01\"]",
+          "to": "[\"risk\",\"RISK-01\"]",
+          "type": "mitigates"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "version": "5.0",
+  "active": "V2",
+  "comparison": {
+    "baseline": "V1",
+    "current": "V2",
+    "depth": 2,
+    "changes": [
+      {
+        "kind": "requirement",
+        "id": "REQ-02",
+        "key": "[\"requirement\",\"REQ-02\"]",
+        "status": "modified",
+        "fields": [
+          "acceptance"
+        ],
+        "before": {
+          "id": "REQ-02",
+          "title": "Check order",
+          "priority": "must",
+          "status": "approved",
+          "scope": "process",
+          "source": "SPEC-2",
+          "acceptance": "Control result recorded"
+        },
+        "after": {
+          "id": "REQ-02",
+          "title": "Check order",
+          "priority": "must",
+          "status": "approved",
+          "scope": "process",
+          "source": "SPEC-2",
+          "acceptance": "Control result and timestamp recorded"
+        }
+      },
+      {
+        "kind": "test",
+        "id": "TEST-02",
+        "key": "[\"test\",\"TEST-02\"]",
+        "status": "modified",
+        "fields": [
+          "status",
+          "evidence"
+        ],
+        "before": {
+          "id": "TEST-02",
+          "status": "passed",
+          "evidence": "REPORT-02"
+        },
+        "after": {
+          "id": "TEST-02",
+          "status": "planned",
+          "evidence": ""
+        }
+      }
+    ],
+    "trace_row_changes": [],
+    "artifact_changes": [
+      {
+        "key": "[\"risk\",\"RISK-01\"]",
+        "id": "RISK-01",
+        "kind": "risk",
+        "status": "modified",
+        "before": "Incomplete control record",
+        "after": "Missing control timestamp"
+      }
+    ],
+    "relation_changes": [
+      {
+        "key": "[\"[\\\"test\\\",\\\"TEST-02\\\"]\",\"[\\\"evidence\\\",\\\"REPORT-02\\\"]\"]",
+        "from": "[\"test\",\"TEST-02\"]",
+        "to": "[\"evidence\",\"REPORT-02\"]",
+        "type": "trace",
+        "status": "removed"
+      }
+    ],
+    "review": [
+      {
+        "key": "[\"requirement\",\"REQ-02\"]",
+        "kind": "requirement",
+        "id": "REQ-02",
+        "label": "Check order",
+        "distance": 0,
+        "state": "present",
+        "path": [
+          "[\"requirement\",\"REQ-02\"]"
+        ]
+      },
+      {
+        "key": "[\"test\",\"TEST-02\"]",
+        "kind": "test",
+        "id": "TEST-02",
+        "label": "planned",
+        "distance": 0,
+        "state": "present",
+        "path": [
+          "[\"test\",\"TEST-02\"]"
+        ]
+      },
+      {
+        "key": "[\"evidence\",\"REPORT-02\"]",
+        "kind": "evidence",
+        "id": "REPORT-02",
+        "label": "REPORT-02",
+        "distance": 0,
+        "state": "removed",
+        "path": [
+          "[\"evidence\",\"REPORT-02\"]"
+        ]
+      },
+      {
+        "kind": "risk",
+        "id": "RISK-01",
+        "label": "Missing control timestamp",
+        "key": "[\"risk\",\"RISK-01\"]",
+        "distance": 0,
+        "state": "present",
+        "path": [
+          "[\"risk\",\"RISK-01\"]"
+        ]
+      },
+      {
+        "key": "[\"operation\",\"T2\"]",
+        "kind": "operation",
+        "id": "T2",
+        "label": "Проверить заказ",
+        "distance": 1,
+        "state": "present",
+        "path": [
+          "[\"requirement\",\"REQ-02\"]",
+          "[\"operation\",\"T2\"]"
+        ]
+      },
+      {
+        "kind": "document",
+        "id": "SPEC-01",
+        "label": "Control specification",
+        "key": "[\"document\",\"SPEC-01\"]",
+        "distance": 1,
+        "state": "present",
+        "path": [
+          "[\"requirement\",\"REQ-02\"]",
+          "[\"document\",\"SPEC-01\"]"
+        ]
+      }
+    ],
+    "note": "Candidates for review, not causal impact. Union of explicit version graphs."
+  },
+  "audit": {
+    "version": "V2",
+    "cross": {
+      "module": "cross_policies",
+      "issues": [
+        {
+          "code": "CROSS_APPROVED_TEST",
+          "id": "REQ-02",
+          "side": "requirement",
+          "severity": "error",
+          "detail": "0 distinct test; expected 1–∞"
+        },
+        {
+          "code": "CROSS_RISK_CONTROL",
+          "id": "RISK-01",
+          "side": "risk",
+          "severity": "warning",
+          "detail": "0 distinct control; expected 1–∞"
+        }
+      ],
+      "rules": [
+        "CROSS_APPROVED_TEST",
+        "CROSS_RISK_CONTROL"
+      ]
+    },
+    "quality": {
+      "module": "requirement_quality",
+      "issues": [
+        {
+          "code": "QUALITY_SHORT",
+          "id": "REQ-01",
+          "side": "requirements",
+          "severity": "warning",
+          "detail": "Title below 15 characters"
+        },
+        {
+          "code": "QUALITY_SHORT",
+          "id": "REQ-02",
+          "side": "requirements",
+          "severity": "warning",
+          "detail": "Title below 15 characters"
+        },
+        {
+          "code": "QUALITY_REVIEW_MEASURE",
+          "id": "REQ-03",
+          "side": "requirements",
+          "severity": "warning",
+          "detail": "No simple measurable marker; manual review suggested"
+        }
+      ],
+      "note": "Heuristic EN/RU warnings, not semantic defects; false positives/negatives expected."
+    }
+  },
+  "note": "Explicit relationships and heuristic review only. Null means not run."
+}

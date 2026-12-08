@@ -1,0 +1,209 @@
+{
+  "schema": "pcc-gate-report/1",
+  "source": "V2",
+  "name": "Northstar · Design Gate",
+  "gate": {
+    "status": "BLOCKED",
+    "conditions": [
+      {
+        "id": "operation",
+        "pass": true,
+        "detail": "2/2; ≥100%"
+      },
+      {
+        "id": "test",
+        "pass": true,
+        "detail": "3/3; ≥100%"
+      },
+      {
+        "id": "verified",
+        "pass": false,
+        "detail": "2/3; ≥100%"
+      },
+      {
+        "id": "source_requirements",
+        "pass": true,
+        "detail": "0 blocking source requirement findings"
+      },
+      {
+        "id": "rules",
+        "pass": true,
+        "detail": "0 blocking findings; 0 rules without sources"
+      },
+      {
+        "id": "issues",
+        "pass": false,
+        "detail": "1 unverified blocking issues"
+      },
+      {
+        "id": "DG-01",
+        "pass": true,
+        "detail": "Independent project review · REVIEW-02"
+      }
+    ],
+    "coverage": {
+      "operation": {
+        "covered": 2,
+        "total": 2
+      },
+      "test": {
+        "covered": 3,
+        "total": 3
+      },
+      "verified": {
+        "covered": 2,
+        "total": 3
+      }
+    },
+    "audit": {
+      "findings": [],
+      "rows": [
+        {
+          "rule": "GOV_RISK_CONTROL",
+          "sources": 1
+        }
+      ]
+    },
+    "sourceAudit": {
+      "version": "3.0",
+      "module": "requirements",
+      "counts": {
+        "requirements": 3,
+        "approved": 3,
+        "process_approved": 2,
+        "process_mapped": 2,
+        "approved_with_tests": 3,
+        "declared_verified": 2
+      },
+      "issues": [
+        {
+          "code": "REQ_VERIFICATION_PENDING",
+          "side": "REQUIREMENTS",
+          "id": "REQ-02",
+          "detail": "Not all linked tests declared passed with evidence",
+          "severity": "warning"
+        }
+      ],
+      "matrix": [
+        {
+          "id": "REQ-01",
+          "title": "Receive order",
+          "status": "approved",
+          "scope": "process",
+          "operations": [
+            "T1"
+          ],
+          "tests": [
+            {
+              "id": "TEST-01",
+              "status": "passed",
+              "evidence": "REPORT-01"
+            }
+          ],
+          "declared_verified": true
+        },
+        {
+          "id": "REQ-02",
+          "title": "Check order",
+          "status": "approved",
+          "scope": "process",
+          "operations": [
+            "T2"
+          ],
+          "tests": [
+            {
+              "id": "TEST-02",
+              "status": "planned",
+              "evidence": ""
+            }
+          ],
+          "declared_verified": false
+        },
+        {
+          "id": "REQ-03",
+          "title": "Audit retention",
+          "status": "approved",
+          "scope": "general",
+          "operations": [],
+          "tests": [
+            {
+              "id": "TEST-03",
+              "status": "passed",
+              "evidence": "REPORT-03"
+            }
+          ],
+          "declared_verified": true
+        }
+      ]
+    },
+    "note": "Readiness only; not approval. Coverage uses source snapshot trace rows and declared evidence, not authenticated proof."
+  },
+  "issues": [
+    {
+      "id": "ISS-1",
+      "title": "GOV_RISK_CONTROL · 0 distinct control; expected 1–∞",
+      "severity": "error",
+      "node": "[\"risk\",\"RISK-01\"]",
+      "origin": "[\"GOV_RISK_CONTROL\",\"[\\\"risk\\\",\\\"RISK-01\\\"]\"]",
+      "status": "open",
+      "history": [
+        {
+          "status": "open",
+          "actor": "Analyst",
+          "note": "Registered from current policy audit",
+          "evidence": "",
+          "at": "2026-12-08T09:01:13.595Z"
+        },
+        {
+          "status": "in_progress",
+          "actor": "Analyst",
+          "note": "Audit finding",
+          "evidence": "",
+          "at": "2026-12-08T09:01:13.752Z"
+        },
+        {
+          "status": "resolved",
+          "actor": "Analyst",
+          "note": "Audit finding",
+          "evidence": "",
+          "at": "2026-12-08T09:01:13.848Z"
+        },
+        {
+          "status": "verified",
+          "actor": "Analyst",
+          "note": "Audit finding",
+          "evidence": "REVIEW-01",
+          "at": "2026-12-08T09:01:13.999Z"
+        },
+        {
+          "status": "open",
+          "actor": "Analyst",
+          "note": "Finding still present in current audit",
+          "evidence": "",
+          "at": "2026-12-08T09:01:14.065Z"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "DG-01",
+      "label": "Independent project review",
+      "done": true,
+      "evidence": "REVIEW-02"
+    }
+  ],
+  "rules": [
+    {
+      "id": "GOV_RISK_CONTROL",
+      "from": "risk",
+      "to": "control",
+      "direction": "either",
+      "relation": "mitigates",
+      "depth": 1,
+      "min": 1,
+      "max": null,
+      "severity": "error"
+    }
+  ]
+}

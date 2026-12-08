@@ -1,0 +1,40 @@
+name: Browser tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python build.py
+      - run: git diff --exit-code -- index.html
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/test_browser.py
+
+      - run: python tests/test_v3.py
+      - run: python tests/test_v4.py
+      - run: python tests/test_v5.py
+      - run: python workspace_cli.py examples/workspace_v5.json --baseline V1 --current V3 --rules examples/cross_rules.json --fail-on never --output workspace-audit.json
+      - run: python cli.py --as-is examples/as_is.bpmn --to-be examples/to_be_corrected.bpmn --contract examples/contract_corrected.json --requirements examples/requirements.csv --links examples/requirement_links.csv --tests examples/verification_tests.csv --output audit.json
+      - run: python tests/test_v6.py
+      - run: python governance_cli.py examples/governance_ready_v6.json --output design-gate-ready.json
+      - run: python governance_cli.py examples/governance_v6.json --report-only --output design-gate-blocked.json
+      - run: python tests/test_v7.py
+      - run: python tests/test_intelligence_cli.py
+      - run: python tests/test_v8.py
+      - run: python tests/test_knowledge_cli.py
+      - run: python tests/test_v9.py
+      - run: python tests/test_hybrid_cli.py
+      - run: python tests/test_ollama_candidates.py
+
+      - run: python tests/test_v10.py
+      - run: python -m pip install -r requirements-smt.txt
+      - run: python tests/test_platform_cli.py

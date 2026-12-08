@@ -1,0 +1,7 @@
+operation_id,role,assignment
+T1,Склад,R
+T1,Manager,A
+T2,Контроль,R
+T2,Manager,A
+T4,Склад,R
+T4,Manager,A

@@ -1,0 +1,13 @@
+{
+  "passed": 8,
+  "checks": [
+    "conflict exit and report",
+    "compatible exit",
+    "report-only exit",
+    "wrong revision rejected",
+    "review threshold",
+    "default threshold excludes warnings",
+    "file report with conflict",
+    "refuse overwrite"
+  ]
+}

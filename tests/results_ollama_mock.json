@@ -1,0 +1,18 @@
+{
+  "passed": 12,
+  "checks": [
+    "valid candidate",
+    "reject line",
+    "reject quote",
+    "reject rhs",
+    "reject requirement",
+    "reject variable",
+    "reject cmp",
+    "deduplicate",
+    "mock structured response",
+    "loopback only",
+    "request schema and endpoint",
+    "reject redirect"
+  ],
+  "note": "Mocked HTTP; no live local model"
+}

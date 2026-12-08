@@ -1,0 +1,12 @@
+{
+  "passed": 7,
+  "checks": [
+    "UNSAT exit 1",
+    "SAT exit 0",
+    "limit exit 3",
+    "invalid exit 2",
+    "output creation",
+    "no overwrite",
+    "candidate extraction"
+  ]
+}

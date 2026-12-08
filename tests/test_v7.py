@@ -1,0 +1,46 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json, os, shutil
+p=Path(__file__).resolve().parents[1]; checks=[]
+def check(name, cond):
+ assert cond,name
+ checks.append(name)
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM') or shutil.which('chromium') or None,args=['--no-sandbox','--disable-dev-shm-usage']);ctx=browser.new_context(offline=True,accept_downloads=True,viewport={'width':1360,'height':1000});page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('dialog',lambda d:d.accept());page.set_content((p/'index.html').read_text());page.locator('#lang').select_option('en');page.locator('#govDemo').click()
+ check('current release shown',page.locator('#edition').inner_text()=='10.0')
+ check('lexical exact normalized',page.evaluate('intelSimilarity(" Контроль, заказа! ","контроль заказа")===1'))
+ check('lexical partial',page.evaluate('intelSimilarity("Supplier invoice review","Supplier invoice reviews")>0.65'))
+ check('unrelated labels',page.evaluate('intelSimilarity("Payment","Warehouse")===0'))
+ page.locator('#intelKind').select_option('custom_interface');page.locator('#intelId').fill('Identifier');page.locator('#intelLabel').fill('Description');page.locator('#intel-map-f_owner').fill('Owner');page.locator('#intel-map-f_protocol').fill('Protocol');page.locator('#intelCSV').set_input_files({'name':'registry.csv','mimeType':'text/csv','buffer':b'Identifier,Description,Owner,Protocol\nINT-02,Control API gateway,QA,HTTPS\nINT-03,Payment interface,Finance,HTTPS\n'});page.locator('#intelImportRun').click();page.wait_for_function('governance6.nodes.length===3');check('CSV mapped import',page.evaluate('governance6.nodes.find(n=>n.id==="INT-02").values.f_owner==="QA"'))
+ check('duplicate atomic',page.evaluate('''()=>{let p=govNeed(),n=p.nodes.length;try{intelImport(p,'id,label,f_owner,f_protocol\\nINT-99,A,QA,HTTP\\nINT-02,B,QA,HTTP','custom_interface','id','label')}catch(e){return p.nodes.length===n&&!governance6.nodes.some(n=>n.id==='INT-99')}return false}'''))
+ check('missing field rejected',page.evaluate('''()=>{try{intelImport(govNeed(),'id,label,f_owner\\nX,Title,QA','custom_interface','id','label');return false}catch{return true}}'''))
+ check('missing value rejected',page.evaluate('''()=>{try{intelImport(govNeed(),'id,label,f_owner,f_protocol\\nX,Title,QA,','custom_interface','id','label');return false}catch{return true}}'''))
+ check('quoted field',page.evaluate('''()=>intelImport(govNeed(),'id;label;f_owner;f_protocol\\nX;"API, test";QA;HTTP','custom_interface','id','label').nodes.at(-1).label==='API, test' '''))
+ # add overlay risk with matching label; compare without mutating graph
+ page.evaluate('''()=>{let p=govNeed();p.nodes.push({kind:'document',id:'DOC-X',label:'Control API gateway',values:{}});govSet(p)}''')
+ page.locator('#intelFrom').select_option('custom_interface');page.locator('#intelTo').select_option('document');page.locator('#intelFind').click();check('match shown',page.locator('#intelMatches').inner_text().find('DOC-X')>=0)
+ check('no auto-link',page.evaluate('governance6.edges.length===0'))
+ check('candidate excluded when linked',page.evaluate('''()=>{let p=govNeed();p.edges.push({from:wsKey('custom_interface','INT-02'),to:wsKey('document','DOC-X'),type:'references'});return !intelCandidates(p,'custom_interface','document',.65).rows.some(x=>x.from===wsKey('custom_interface','INT-02')&&x.to===wsKey('document','DOC-X'))}'''))
+ check('same kind rejected',page.evaluate('''()=>{try{intelCandidates(govNeed(),'risk','risk',.65);return false}catch{return true}}'''))
+ page.locator('#intelRuleId').fill('GOV_INTERFACE_DOC');page.locator('#intelRuleFrom').select_option('custom_interface');page.locator('#intelRuleTo').select_option('document');page.locator('#intelRuleSave').click();check('form creates rule',page.evaluate('governance6.rules.some(r=>r.id==="GOV_INTERFACE_DOC")'))
+ check('policy executed',page.evaluate('govAudit(governance6).findings.some(x=>x.code==="GOV_INTERFACE_DOC")'))
+ page.locator('#intelRuleExisting').select_option('GOV_INTERFACE_DOC');page.locator('#intelRuleEdit').click();check('form restores rule',page.locator('#intelRuleFrom').input_value()=='custom_interface')
+ page.locator('#intelRuleMin').fill('3');page.locator('#intelRuleMax').fill('1');page.locator('#intelRuleSave').click();check('invalid cardinality rejected',page.evaluate('governance6.rules.find(r=>r.id==="GOV_INTERFACE_DOC").min===1'))
+ page.locator('#intelRuleMin').fill('0');page.locator('#intelRuleMax').fill('1');page.locator('#intelRuleSave').click();check('form updates rule',page.evaluate('governance6.rules.find(r=>r.id==="GOV_INTERFACE_DOC").max===1'))
+ page.locator('#intelRuleExisting').select_option('GOV_INTERFACE_DOC');page.locator('#intelRuleDelete').click();check('form deletes rule',page.evaluate('!governance6.rules.some(r=>r.id==="GOV_INTERFACE_DOC")'))
+ check('opposite modality EN and RU',page.evaluate('''()=>{let p=govNeed();p.source.snapshot.requirements[0].title='System must record orders';p.source.snapshot.requirements[1].title='System must not record orders';let r=intelConflicts(p);p.source.snapshot.requirements[0].title='Система должна сохранять заказы';p.source.snapshot.requirements[1].title='Система не должна сохранять заказы';return r.total===1&&intelConflicts(p).total===1}'''))
+ check('different action not conflict',page.evaluate('''()=>{let p=govNeed();p.source.snapshot.requirements[0].title='System must record orders';p.source.snapshot.requirements[1].title='System must not delete orders';return intelConflicts(p).total===0}'''))
+ check('migration history and reset',page.evaluate('''()=>{let p=govNeed();p=govAddIssue(p,'Test issue','error',wsKey('risk','RISK-01'),'QA','Detected');p=govMoveIssue(p,p.issues[0].id,'resolved','QA','fixed','');p=govMoveIssue(p,p.issues[0].id,'verified','QA','reviewed','EV-1');p.checks[0].done=true;p.checks[0].evidence='EV-2';let r=intelMigrate(p,workspace5.versions[0],'QA','2026-01-01T00:00:00Z');return r.project.issues[0].status==='open'&&r.project.issues[0].history.length===4&&p.issues[0].status==='verified'&&!r.project.checks[0].done&&r.report.resetChecks[0].previousEvidence==='EV-2'}'''))
+ check('deleted node migration recorded',page.evaluate('''()=>{let p=govNeed(),v=structuredClone(workspace5.versions[0]);v.artifacts=v.artifacts.filter(a=>a.id!=='RISK-01');v.relations=v.relations.filter(e=>!e.from.includes('RISK-01')&&!e.to.includes('RISK-01'));p=govAddIssue(p,'Test issue','error',wsKey('risk','RISK-01'),'QA','Detected');p.edges.push({from:wsKey('risk','RISK-01'),to:wsKey('custom_interface','INT-01'),type:'references'});let r=intelMigrate(p,v,'QA');return r.report.detached.length===1&&r.report.removedEdges.length===1&&r.project.issues[0].node===''&&r.project.issues.length===1}'''))
+ page.locator('#intelActor').fill('Reviewer');page.locator('#intelRevision').select_option('V1');page.locator('#intelConfirm').check();page.locator('#intelPreview').click();check('preview not applied',page.evaluate('intelPlan!==null&&governance6.source.id==="V2"'))
+ page.locator('#intelActor').fill('Reviewer 2');check('preview invalidated',page.locator('#intelApply').is_disabled())
+ page.locator('#intelPreview').click();check('preview export available',page.locator('#intelMigrationExport').is_enabled())
+ with page.expect_download() as ev:page.locator('#intelMigrationExport').click()
+ check('native migration report',json.loads(Path(ev.value.path()).read_bytes())['to']=='V1')
+ page.locator('#intelApply').click();check('migration applied',page.evaluate('governance6.source.id==="V1"&&workspace5.versions[1].id==="V2"'))
+ check('post-apply report available',page.locator('#intelMigrationExport').is_enabled())
+ page.locator('#intelFrom').select_option('custom_interface');page.locator('#intelTo').select_option('document');page.locator('#intelFind').click();page.locator('#intelligence7').scroll_into_view_if_needed();page.locator('#intelligence7').screenshot(path=str(p/'preview_intelligence.png'))
+ page.locator('#lang').select_option('ru');check('Russian localization',page.locator('#intelligence7 h3').inner_text().startswith('Интеллектуальный'))
+ page.set_viewport_size({'width':390,'height':844});check('mobile no document overflow',page.evaluate('document.documentElement.scrollWidth <= innerWidth+2'))
+ check('no JS errors',not errors);browser.close()
+(p/'tests/results_v7.json').write_text(json.dumps({'passed':len(checks),'checks':checks,'environment':'Chromium offline; set_content; native download'},ensure_ascii=False,indent=2));print(f'v7: {len(checks)} checks passed')

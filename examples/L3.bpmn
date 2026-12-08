@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Defs_L3" targetNamespace="https://example.invalid/synthetic"><bpmn:process id="P3" name="Validate inventory" isExecutable="false"><bpmn:startEvent id="S3"/><bpmn:task id="OP3" name="Validate inventory"/><bpmn:endEvent id="E3"/><bpmn:sequenceFlow id="F3a" sourceRef="S3" targetRef="OP3"/><bpmn:sequenceFlow id="F3b" sourceRef="OP3" targetRef="E3"/></bpmn:process></bpmn:definitions>

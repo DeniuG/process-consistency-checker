@@ -1,0 +1,101 @@
+{
+  "schema": "pcc-knowledge-report/1",
+  "revision": "V2",
+  "status": "CONFLICT",
+  "contexts": 2,
+  "rules": 6,
+  "exercised": 6,
+  "unformalized": [],
+  "groups": [
+    {
+      "context": "normal",
+      "subject": "order",
+      "metric": "processing_time",
+      "rules": [
+        "LIMIT-01",
+        "LIMIT-02"
+      ],
+      "unit": "s",
+      "kind": "number",
+      "result": "conflict",
+      "intersection": {
+        "empty": true,
+        "min": 3,
+        "max": 2,
+        "minInclusive": true,
+        "maxInclusive": true
+      }
+    },
+    {
+      "context": "normal",
+      "subject": "order",
+      "metric": "decision",
+      "rules": [
+        "STATE-01",
+        "STATE-02",
+        "STATE-03"
+      ],
+      "unit": "state",
+      "kind": "enum",
+      "result": "conflict",
+      "intersection": {
+        "empty": true,
+        "allowed": []
+      }
+    },
+    {
+      "context": "maintenance",
+      "subject": "order",
+      "metric": "processing_time",
+      "rules": [
+        "LIMIT-03"
+      ],
+      "unit": "s",
+      "kind": "number",
+      "result": "compatible",
+      "intersection": {
+        "empty": false,
+        "min": 0,
+        "max": 10,
+        "minInclusive": true,
+        "maxInclusive": true
+      }
+    }
+  ],
+  "findings": [
+    {
+      "code": "KN_EMPTY_DOMAIN",
+      "severity": "error",
+      "context": "normal",
+      "rules": [
+        "LIMIT-01",
+        "LIMIT-02"
+      ],
+      "requirements": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "detail": "No common allowed value in the declared context",
+      "action": "Review these constraints together; reconcile the approved requirements or explicitly separate contexts."
+    },
+    {
+      "code": "KN_EMPTY_DOMAIN",
+      "severity": "error",
+      "context": "normal",
+      "rules": [
+        "STATE-01",
+        "STATE-02",
+        "STATE-03"
+      ],
+      "requirements": [
+        "REQ-01",
+        "REQ-02",
+        "REQ-03"
+      ],
+      "detail": "No common allowed value in the declared context",
+      "action": "Review these constraints together; reconcile the approved requirements or explicitly separate contexts."
+    }
+  ],
+  "governanceStatus": "BLOCKED",
+  "note": "Only explicit constraints in supplied finite contexts; no proof of completeness, feasibility, real-world causality or approval. Numeric bounds use JavaScript finite numbers and literal units."
+}
