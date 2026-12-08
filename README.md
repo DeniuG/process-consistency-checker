@@ -28,8 +28,6 @@ Process Consistency Checker helps find inconsistencies in explicitly declared pr
 | Formal analysis | Numeric intervals, allowed-value sets, declared contexts and exceptions, finite-domain linear and Boolean constraints, conflict explanations and test scenario drafts |
 | Optional local tools | Z3 SMT solver via CLI, Ollama candidate helper, evidence bundles and audit replay |
 
-![Traceability workspace](preview_governance_graph.png)
-
 ## Documentation
 
 - [Rule catalog](RULES.md) and [detailed setup and register formats](README.development.md)
