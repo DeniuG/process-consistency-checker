@@ -5,7 +5,25 @@ s=(p/'src/template.html').read_text()
 s=s.replace('V1.0','V10.0').replace('id="edition"></span>','id="edition"></span>').replace('function render(){','function baseRender(){')
 s=s.replace("$('edition').textContent=PRO?'Pro':'Free';load(false);","$('edition').textContent='10.0';\n/*UI2*/\n/*UI3*/\n/*UI4*/\n/*UI5*/\n/*UI6*/\n/*UI7*/\n/*UI8*/\n/*UI9*/\n/*UI10*/\nload(false);")
 s=s.replace('</style>', '''.graphPane{border:1px solid #d5dfe6;background:#f8fafc;max-height:520px;overflow:auto;border-radius:8px}.graphPane svg{display:block;max-width:none}.matrix input:not([type=checkbox]){width:100%;min-width:100px}.matrix select{min-width:100px}.matrix td{padding:5px}.matrix th{position:static}.graphPane g[role=button]{cursor:pointer}.graphPane g[role=button]:focus{outline:none}.graphPane g[role=button]:focus rect{stroke:#176a70;stroke-width:3}.compact{max-height:300px}header h1 span{font-size:.55em;color:#a6e0d9}.subheading{margin-top:16px;font-weight:600}.graphPane{min-height:110px;padding:4px} .grid>div{min-width:0} .matrix{min-width:650px}</style>''')
-s=s.replace('<p data-t="subtitle"></p>','<p data-t="subtitle"></p><p class="eyebrow" data-t="support"></p>')
+s=s.replace(
+    '<p data-t="subtitle"></p>',
+    '<p data-t="subtitle"></p>'
+    '<p class="eyebrow" data-t="support"></p>'
+    '<a href="https://paywall.pw/8k6mvn9qwmoo" '
+    'target="_blank" '
+    'rel="noopener noreferrer" '
+    'style="display:inline-flex;'
+    'align-items:center;'
+    'padding:10px 18px;'
+    'margin:8px 0;'
+    'background:#176a70;'
+    'color:#ffffff;'
+    'border:1px solid #65b5b1;'
+    'border-radius:8px;'
+    'font-weight:600;'
+    'text-decoration:none;">'
+    '&#9829; Support the project</a>'
+)
 mat='''<section><h2 data-t="matrix"></h2><p class="muted" data-t="matrixHelp"></p><div class="actions"><button id="matrixLoad" class="secondary" data-t="matrixLoad"></button><button id="matrixApply" data-t="matrixApply"></button></div><div class="grid"><div><label data-t="csvCatalog" for="catalogCsv"></label><input id="catalogCsv" type="file" accept=".csv"></div><div><label data-t="csvTrace" for="traceCsv"></label><input id="traceCsv" type="file" accept=".csv"></div></div><p id="matrixStatus" class="muted" role="status"></p><h3 data-t="catalog"></h3><div class="scroll"><table class="matrix"><thead><tr><th>ID</th><th data-t="role"></th><th data-t="control"></th><th data-t="origin"></th><th data-t="remove"></th></tr></thead><tbody id="catalogBody"></tbody></table></div><button class="secondary" id="addcatalog" data-t="addRow"></button><h3 data-t="trace"></h3><div class="scroll"><table class="matrix"><thead><tr><th>AS-IS ID</th><th data-t="action"></th><th data-t="targets"></th><th data-t="control"></th><th data-t="reason"></th><th data-t="remove"></th></tr></thead><tbody id="traceBody"></tbody></table></div><button class="secondary" id="addtrace" data-t="addRow"></button></section>'''
 graph='''<section><h2 data-t="graph"></h2><p class="muted" data-t="graphHelp"></p><div class="grid"><div><label for="scopeA">AS-IS · Scope</label><select id="scopeA"></select><div id="graphA" class="graphPane"></div></div><div><label for="scopeB">TO-BE · Scope</label><select id="scopeB"></select><div id="graphB" class="graphPane"></div></div></div><p id="graphSelection" class="muted"></p></section>'''
 extra='''<section><h2 data-t="raci"></h2><p class="muted" data-t="raciHelp"></p><input id="raciFile" type="file" accept=".csv" aria-label="RACI CSV"><label><input id="raciLane" type="checkbox"><span data-t="raciLane"></span></label><div class="actions"><button id="raciExample" class="secondary" data-t="raciExample"></button><button id="raciRun" data-t="raciRun"></button></div><p id="raciStatus" role="status"></p><div class="scroll"><table><thead><tr><th data-t="code"></th><th>ID</th><th data-t="detail"></th><th>Severity</th></tr></thead><tbody id="raciFindings"></tbody></table></div></section><section><h2 data-t="hier"></h2><p class="muted" data-t="hierHelp"></p><div class="grid"><div><label for="hierFiles" data-t="hierModels"></label><input type="file" id="hierFiles" accept=".xml,.bpmn" multiple></div><div><label for="hierCsv" data-t="hierManifest"></label><input type="file" id="hierCsv" accept=".csv"></div></div><div class="actions"><button id="hierExample" class="secondary" data-t="hierExample"></button><button id="hierRun" data-t="hierRun"></button><button id="extraExport" class="secondary" data-t="extraExport" disabled></button></div><p id="hierStatus" role="status"></p><div class="scroll"><table><thead><tr><th data-t="code"></th><th>ID</th><th data-t="detail"></th><th>Severity</th></tr></thead><tbody id="hierFindings"></tbody></table></div></section>'''
