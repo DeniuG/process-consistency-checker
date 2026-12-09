@@ -60,8 +60,16 @@ Browser features process files locally, without a backend, telemetry, account or
 
 ## Support the project
 
-All features are free under the MIT license. If the tool saves you time, please star the repository, share feedback, report reproducible bugs or contribute improvements. Voluntary funding information will be published when an eligible payment profile is configured. No payment is required to use the software.
+Process Consistency Checker is completely free
+and open source under the MIT license.
 
-Generative AI was used during development.
+If this tool saves you time, consider supporting
+its continued development.
 
-This is the first public release. The tested implementation retains its internal build version 10.0; earlier version notes describe private development milestones, not previous public releases.
+[![Support the project](https://img.shields.io/badge/Support_the_project-Paywall-ff4081?style=for-the-badge)](https://paywall.pw/8k6mvn9qwmoo)
+
+Your support helps improve the software,
+develop new features, and maintain documentation.
+
+All contributions are voluntary.
+No payment is required to use the software.
